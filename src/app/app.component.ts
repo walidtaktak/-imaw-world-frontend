@@ -1,13 +1,29 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
+import { MenubarModule } from 'primeng/menubar';
+import { MenuItem } from 'primeng/api';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MenubarModule, CommonModule],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'APP';
+  constructor(private router: Router) {}
+
+  items: MenuItem[] = [
+    {
+      label: 'Stock',
+      icon: 'pi pi-shop',
+      command: () => this.router.navigate(['/']),
+    },
+    {
+      label: 'Ajouter',
+      icon: 'pi pi-plus-circle',
+      command: () => this.router.navigate(['/ajouter']),
+    },
+  ];
 }

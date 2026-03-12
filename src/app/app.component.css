@@ -1,0 +1,4 @@
+/* espacement entre les items */
+:host ::ng-deep .p-menubar .p-menubar-root-list {
+  gap: 16px;
+}

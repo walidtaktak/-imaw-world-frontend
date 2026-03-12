@@ -1,0 +1,73 @@
+<div class="card shadow border-0">
+  <div class="card-header bg-success text-white py-3">
+    <h5 class="mb-0">
+      <i class="pi pi-plus-circle me-2"></i> Ajouter un Nouveau Produit
+    </h5>
+  </div>
+
+  <div class="card-body p-4">
+    <form #formProduit="ngForm" (ngSubmit)="ajouter()" class="row g-3">
+      <div class="col-12">
+        <label class="form-label">Désignation</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Ex: PC Portable"
+          [(ngModel)]="nouveauProduit().designation"
+          name="designation"
+          required
+        />
+        // Le 'name' doit correspondre à la clé dans ton Signal
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Prix (€)</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="nouveauProduit().prix"
+          name="prix"
+          required
+        />
+        // Liaison directe avec la valeur numérique
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Quantité</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="nouveauProduit().quantite"
+          name="quantite"
+          required
+        />
+        // Gestion du stock
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Description</label>
+        <textarea
+          class="form-control"
+          rows="2"
+          placeholder="Détails du produit..."
+          [(ngModel)]="nouveauProduit().description"
+          name="description"
+        ></textarea>
+      </div>
+
+      <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-outline-secondary" routerLink="/">
+          <i class="pi pi-times me-1"></i> Annuler
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-success px-4"
+          [disabled]="formProduit.invalid"
+        >
+          <i class="pi pi-save me-1"></i> Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
